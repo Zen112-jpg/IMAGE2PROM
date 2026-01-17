@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Image to Prompt Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Image to Prompt</h1>
+            <p class="subtitle">Ubah gambar menjadi prompt AI yang amazing!</p>
+        </header>
+
+        <main>
+            <!-- API Key Section -->
+            <section class="card api-section">
+                <h2>🔑 API Key (Opsional)</h2>
+                <div class="info-box">
+                    <p>💡 <strong>Tanpa API Key:</strong> Gunakan analisis lokal (hasil basic)</p>
+                    <p>🚀 <strong>Dengan API Key:</strong> Hasil lebih detail & akurat!</p>
+                </div>
+                <form id="apiKeyForm">
+                    <div class="form-group">
+                        <label for="apiKey">OpenAI API Key:</label>
+                        <input type="password" id="apiKey" placeholder="sk-proj-...">
+                    </div>
+                    <button type="submit" id="saveApiKeyBtn">💾 Simpan API Key</button>
+                </form>
+                <div id="apiKeyStatus" class="status-badge" style="display: none;"></div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="card upload-section">
+                <h2>📤 Upload Gambar</h2>
+                <div id="dropZone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="upload-icon">📁</div>
+                        <p class="drop-text">Drag & Drop gambar di sini</p>
+                        <p class="drop-subtext">atau</p>
+                        <label for="fileInput" class="browse-btn">📂 Klik untuk Browse</label>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                </div>
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" src="" alt="Preview">
+                    <button id="removeImage" class="remove-btn">🗑️ Hapus</button>
+                </div>
+            </section>
+
+            <!-- Options Section -->
+            <section class="card options-section" id="optionsSection" style="display: none;">
+                <h2>⚙️ Opsi Generate</h2>
+                <div class="form-group">
+                    <label for="styleSelect">🎨 Gaya Prompt:</label>
+                    <select id="styleSelect">
+                        <option value="detailed">📝 Detailed Description</option>
+                        <option value="photography">📸 Photography</option>
+                        <option value="anime">🎌 Anime/Illustration</option>
+                        <option value="oil">🖼️ Oil Painting</option>
+                        <option value="digital">💻 Digital Art</option>
+                        <option value="sketch">✏️ Sketch/Drawing</option>
+                        <option value="3d">🎲 3D Render</option>
+                        <option value="minimalist">⬜ Minimalist</option>
+                        <option value="cinematic">🎬 Cinematic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="promptLength">📏 Panjang Prompt:</label>
+                    <select id="promptLength">
+                        <option value="short">Pendek (~50 kata)</option>
+                        <option value="medium" selected>Sedang (~100 kata)</option>
+                        <option value="long">Panjang (~200 kata)</option>
+                    </select>
+                </div>
+                <button id="generateBtn" class="generate-btn">
+                    ✨ Generate Prompt
+                </button>
+            </section>
+
+            <!-- Result Section -->
+            <section class="card result-section" id="resultSection" style="display: none;">
+                <h2>📋 Hasil Prompt</h2>
+                <div id="loadingIndicator" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>🤖 AI sedang menganalisis gambar...</p>
+                </div>
+                <div id="resultContent" style="display: none;">
+                    <div class="prompt-box">
+                        <h3>Prompt yang dihasilkan:</h3>
+                        <div id="promptText" class="prompt-text"></div>
+                        <div class="prompt-actions">
+                            <button id="copyBtn" class="action-btn copy-btn">
+                                📋 Copy Prompt
+                            </button>
+                            <button id="regenerateBtn" class="action-btn regenerate-btn">
+                                🔄 Generate Lagi
+                            </button>
+                        </div>
+                    </div>
+                    <div id="imageInfo" class="image-info"></div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card history-section" id="historySection" style="display: none;">
+                <h2>📜 Riwayat</h2>
+                <div id="historyList" class="history-list"></div>
+                <button id="clearHistoryBtn" class="clear-btn" style="display: none;">
+                    🗑️ Hapus Semua Riwayat
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <p>💡 Generated with OpenAI GPT-4 Vision | Made with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
